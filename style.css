@@ -1,0 +1,71 @@
+* {
+    padding: 0;
+    margin: 0;
+    color: rgb(228, 228, 233);
+}
+
+body {
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     min-height: 100vh;
+     background-color: rgb(60, 68, 68);
+}
+
+.container {
+    position: relative;
+}
+
+.clock {
+    height: 25rem;
+    width: 25rem;
+    border-radius: 50%;
+    background-color: rgb(228, 163, 11);
+    border: 2px solid;
+    box-shadow: 0px 0px 30px #070606;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.clock span{
+    position: absolute;
+    transform: rotate(calc(30deg * var(--i)));
+    inset: 12px;
+    text-align: center;
+
+}
+
+.clock span b{
+    transform: rotate(calc(-30deg * var(--i)));
+    display: inline-block;
+    font-size: 30px;
+}
+
+.clock::before{
+
+    content: "";
+    font-size: 10px;
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgb(249, 251, 252);
+
+
+}
+
+.hand{
+    display: flex;
+    position: absolute;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.hand i{
+    position: absolute;
+    height: 150px;
+    width: 4px;
+    background-color: var(--clr);
+}
