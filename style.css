@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #2f363e;
+}
+
+.container {
+    position: relative;
+    background: #2f363e;
+    /* Neumorphism effect */
+    border-radius: 50%;
+    border: 20px solid #2f363e;
+    box-shadow: 10px 50px 70px rgba(0,0,0,0.25),
+                inset 5px 5px 10px rgba(0,0,0,0.5),
+                inset 5px 5px 20px rgba(255,255,255,0.2),
+                inset -5px -5px 15px rgba(0,0,0,0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clock {
+    position: relative;
+    width: 450px;
+    height: 450px;
+    background: #2f363e;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clock::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    z-index: 10000;
+    box-shadow: 0 0 0 1px #fff,
+                0 0 10px #fff;
+}
+
+.clock span {
+    position: absolute;
+    inset: 20px;
+    color: #fff;
+    text-align: center;
+    transform: rotate(calc(30deg * var(--i)));
+}
+
+.clock span b {
+    font-size: 2em;
+    opacity: 0.25;
+    font-weight: 600;
+    display: inline-block;
+    transform: rotate(calc(-30deg * var(--i)));
+}
+
+.dot {
+    position: absolute;
+    inset: 15px;
+    text-align: center;
+    transform: rotate(calc(6deg * var(--i)));
+}
+
+.dot::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 2px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+}
+
+.dot.big::after {
+    width: 4px;
+    height: 4px;
+    background: rgba(255,255,255,0.5);
+}
+
+.hand {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 10;
+}
+
+.hand i {
+    position: absolute;
+    background: var(--clr);
+    width: 4px;
+    height: var(--h);
+    bottom: 50%;
+    border-radius: 8px;
+    box-shadow: 0 0 20px var(--clr);
+}
+
+/* Specific hand widths */
+#h i { width: 8px; }
+#m i { width: 6px; }
+#s i { width: 2px; }
+
+/* Add circle at the end of hands */
+.hand::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 15px;
+    height: 15px;
+    background: var(--clr);
+    border-radius: 50%;
+    box-shadow: 0 0 20px var(--clr);
+    z-index: 11;
+}
